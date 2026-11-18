@@ -55,7 +55,7 @@ def test_free_route_fails_over_between_free_providers(monkeypatch):
     assert body["omniroute_provider"] == "gemini"
     assert body["choices"][0]["message"]["content"] == "hi from gemini"
     # The client's paid model is ignored: each provider uses its free model.
-    assert calls == [("groq", "llama-3.3-70b-versatile"), ("gemini", "gemini-2.5-flash")]
+    assert calls == [("groq", "llama-3.3-70b-versatile"), ("gemini", "gemini-3.5-flash-lite")]
 
 
 def test_free_route_all_failing_is_503(monkeypatch):

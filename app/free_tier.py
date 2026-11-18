@@ -29,7 +29,7 @@ FREE_PROVIDERS: dict[str, tuple[str, str, str, str]] = {
         "GEMINI_API_KEY",
         "https://generativelanguage.googleapis.com/v1beta/openai",
         "GEMINI_FREE_MODEL",
-        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
     ),
     "cerebras": (
         "CEREBRAS_API_KEY",
