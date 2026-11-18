@@ -23,7 +23,7 @@ FREE_PROVIDERS: dict[str, tuple[str, str, str, str]] = {
         "GROQ_API_KEY",
         "https://api.groq.com/openai/v1",
         "GROQ_FREE_MODEL",
-        "llama-3.3-70b-versatile",
+        "openai/gpt-oss-120b",
     ),
     "gemini": (
         "GEMINI_API_KEY",
