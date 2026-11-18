@@ -465,6 +465,22 @@ ANTHROPIC_BASE_URL
 ANTHROPIC_DEFAULT_MODEL
 ```
 
+### Free-tier route
+
+Send `X-OmniRoute-Provider: free` to use only free-tier providers (Groq, Gemini, Cerebras, Mistral and OpenRouter `:free` models), tried in `OMNIROUTE_FREE_ORDER`.
+
+- Fails over only between free providers: never to a paid provider, never to the mock.
+- The client's `model` is ignored; each provider uses its configured free model.
+- OpenRouter is skipped unless its model ends in `:free`, so it cannot bill.
+- The response carries `omniroute_provider` with the provider that answered.
+- No free key configured returns `503 No free providers are configured`, so the caller decides whether to escalate.
+
+```text
+OMNIROUTE_FREE_ORDER=groq,gemini,cerebras,mistral,openrouter
+GROQ_API_KEY / GEMINI_API_KEY / CEREBRAS_API_KEY / MISTRAL_API_KEY / OPENROUTER_API_KEY
+<PROVIDER>_FREE_MODEL (optional override)
+```
+
 See:
 
 ```text

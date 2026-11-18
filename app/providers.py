@@ -333,6 +333,11 @@ PROVIDERS: dict[str, Provider] = {
     "anthropic": AnthropicProvider(),
 }
 
+# Free-tier providers (OpenAI-compatible). Imported late: free_tier reuses post_with_retry.
+from .free_tier import FREE_PROVIDERS, FreeTierProvider  # noqa: E402
+
+PROVIDERS.update({name: FreeTierProvider(name) for name in FREE_PROVIDERS})
+
 
 def get_provider(name: str) -> Provider:
     provider = PROVIDERS.get(name.lower())

@@ -5,15 +5,22 @@ from fastapi import HTTPException
 
 from .config import settings
 from .models import ChatRequest
+from .free_tier import FREE_PROVIDERS, free_order
 from .providers import PROVIDERS, circuit_breaker, get_provider
 
 
 logger = logging.getLogger(__name__)
 
+# Route name that means "any configured free provider, never a paid one, never mock".
+FREE_ROUTE = "free"
+
 
 def provider_configured(provider_name: str) -> bool:
     if provider_name == "mock":
         return True
+
+    if provider_name in FREE_PROVIDERS:
+        return PROVIDERS[provider_name].configured
 
     if provider_name == "openai":
         return bool(settings.openai_api_key)
@@ -47,7 +54,22 @@ def provider_health() -> dict[str, dict[str, Any]]:
     return health
 
 
+def free_candidates(primary_provider: str = FREE_ROUTE) -> list[str]:
+    order = free_order()
+
+    if primary_provider in FREE_PROVIDERS:
+        order = [primary_provider] + [
+            name for name in order if name != primary_provider
+        ]
+
+    return [name for name in order if provider_configured(name)]
+
+
 def failover_candidates(primary_provider: str) -> list[str]:
+    # A free provider only fails over to other free providers.
+    if primary_provider == FREE_ROUTE or primary_provider in FREE_PROVIDERS:
+        return free_candidates(primary_provider)
+
     order = [
         primary_provider,
         "openai",
@@ -76,7 +98,7 @@ async def complete_with_failover(
     request: ChatRequest,
     primary_provider: str,
 ) -> dict[str, Any]:
-    if primary_provider not in PROVIDERS:
+    if primary_provider not in PROVIDERS and primary_provider != FREE_ROUTE:
         raise HTTPException(
             status_code=400,
             detail=f"Unknown provider: {primary_provider}",
@@ -87,7 +109,11 @@ async def complete_with_failover(
     if not candidates:
         raise HTTPException(
             status_code=503,
-            detail="No providers are available",
+            detail=(
+                "No free providers are configured"
+                if primary_provider == FREE_ROUTE
+                else "No providers are available"
+            ),
         )
 
     last_error: HTTPException | None = None
