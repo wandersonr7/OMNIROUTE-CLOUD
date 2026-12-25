@@ -576,15 +576,10 @@ This project demonstrates practical work with:
 - GitHub Actions
 - Docker
 - Terraform
-- AWS architecture
-- ECS
-- Fargate
-- ECR
-- VPC networking
-- Application Load Balancers
-- IAM
-- DynamoDB
-- CloudWatch
+
+### AWS (designed in Terraform and validated in CI, not deployed)
+
+ECS on Fargate, ECR, VPC networking, Application Load Balancer, IAM, DynamoDB, CloudWatch Logs
 
 ---
 
