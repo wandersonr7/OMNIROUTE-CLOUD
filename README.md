@@ -333,7 +333,7 @@ The automated suite currently covers API behavior, provider routing, failover, r
 
 ## AWS Infrastructure as Code
 
-The repository includes Terraform definitions for a future AWS deployment.
+The repository includes the Terraform code used for a test deployment to AWS.
 
 Current infrastructure definitions include:
 
@@ -369,9 +369,7 @@ flowchart TB
     ECR[ECR] --> ECS
 ```
 
-The AWS environment is **not currently deployed**.
-
-Terraform is used to design and validate the architecture without creating cloud resources.
+The stack was deployed to AWS on December 25, 2026, tested, and removed the same day. It is **not running now**. The [test report](docs/aws-test-deployment.md) lists the results, the four defects found and the fixes.
 
 Infrastructure creation is disabled by default where practical:
 
@@ -575,7 +573,7 @@ This project demonstrates practical work with:
 - Docker
 - Terraform
 
-### AWS (designed in Terraform and validated in CI, not deployed)
+### AWS (deployed with Terraform for a test, then removed)
 
 ECS on Fargate, ECR, VPC networking, Application Load Balancer, IAM, CloudWatch Logs
 
@@ -587,6 +585,7 @@ Additional documentation:
 
 - [Architecture](docs/architecture.md)
 - [Terraform Infrastructure](terraform/README.md)
+- [AWS Test Deployment](docs/aws-test-deployment.md)
 - [Security Policy](SECURITY.md)
 - [Roadmap](docs/ROADMAP.md)
 
