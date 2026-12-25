@@ -11,7 +11,6 @@ The Terraform configuration currently defines:
 - ECS task execution IAM role
 - ECS application IAM role
 - CloudWatch log group
-- encrypted DynamoDB request table
 - optional VPC
 - two public subnets
 - Internet Gateway

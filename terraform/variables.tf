@@ -19,7 +19,7 @@ variable "container_image" {
 variable "container_port" {
   description = "Port exposed by the OmniRoute container"
   type        = number
-  default     = 8000
+  default     = 8080
 }
 
 variable "ecs_task_cpu" {

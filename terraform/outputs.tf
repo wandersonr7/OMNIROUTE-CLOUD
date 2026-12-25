@@ -22,10 +22,6 @@ output "ecs_service_name" {
   value = var.create_ecs_service ? aws_ecs_service.app[0].name : null
 }
 
-output "dynamodb_table_name" {
-  value = aws_dynamodb_table.requests.name
-}
-
 output "vpc_id" {
   value = var.create_network ? aws_vpc.main[0].id : null
 }

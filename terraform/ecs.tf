@@ -26,30 +26,6 @@ resource "aws_iam_role" "ecs_task" {
   assume_role_policy = data.aws_iam_policy_document.ecs_task_execution_assume_role.json
 }
 
-data "aws_iam_policy_document" "ecs_task" {
-  statement {
-    sid    = "DynamoDBRequests"
-    effect = "Allow"
-
-    actions = [
-      "dynamodb:GetItem",
-      "dynamodb:PutItem",
-      "dynamodb:UpdateItem",
-      "dynamodb:Query",
-    ]
-
-    resources = [
-      aws_dynamodb_table.requests.arn,
-    ]
-  }
-}
-
-resource "aws_iam_role_policy" "ecs_task" {
-  name   = "${local.name}-task-policy"
-  role   = aws_iam_role.ecs_task.id
-  policy = data.aws_iam_policy_document.ecs_task.json
-}
-
 locals {
   container_image = (
     var.container_image != ""
@@ -128,6 +104,11 @@ resource "aws_ecs_task_definition" "app" {
         {
           name  = "OMNIROUTE_CIRCUIT_BREAKER_RECOVERY_TIMEOUT_SECONDS"
           value = tostring(var.circuit_breaker_recovery_timeout_seconds)
+        },
+        {
+          # Uvicorn trusts X-Forwarded-For only from the VPC, where the ALB lives.
+          name  = "FORWARDED_ALLOW_IPS"
+          value = var.vpc_cidr
         }
       ]
 

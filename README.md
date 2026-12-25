@@ -342,7 +342,6 @@ Current infrastructure definitions include:
 - AWS Fargate
 - IAM roles
 - CloudWatch Logs
-- DynamoDB
 - VPC
 - public subnets
 - Internet Gateway
@@ -366,7 +365,6 @@ flowchart TB
     App --> Anthropic[Anthropic]
 
     ECS --> Logs[CloudWatch Logs]
-    ECS --> DB[DynamoDB]
 
     ECR[ECR] --> ECS
 ```
@@ -579,7 +577,7 @@ This project demonstrates practical work with:
 
 ### AWS (designed in Terraform and validated in CI, not deployed)
 
-ECS on Fargate, ECR, VPC networking, Application Load Balancer, IAM, DynamoDB, CloudWatch Logs
+ECS on Fargate, ECR, VPC networking, Application Load Balancer, IAM, CloudWatch Logs
 
 ---
 

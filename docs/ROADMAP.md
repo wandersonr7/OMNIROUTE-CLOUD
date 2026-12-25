@@ -96,8 +96,6 @@ Current Terraform foundation:
 
 \- CloudWatch log group
 
-\- Encrypted DynamoDB table
-
 
 
 Planned infrastructure:
